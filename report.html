@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-@css'; object-src 'none'; script-src 'sha256-@hash'; base-uri 'none'; form-action 'none'">
+<title>Spanledger · Run analysis</title>
+<style>
+*{box-sizing:border-box}body{max-width:990px;margin:6vh auto;padding:0 5%;font:16px/1.5 system-ui;color:#172931;background:#faf9f5}header{border-top:5px solid #166765;padding:18px 0;letter-spacing:3px;font:bold 13px monospace}h1{font-size:clamp(32px,5vw,56px);letter-spacing:-.05em;line-height:1.1}output{font-size:26px;display:block;font-weight:700;color:#146461}button{padding:10px 15px;background:#183139;color:white;border:0;border-radius:6px}label{display:grid;grid-template-columns:22px 22% minmax(0,1fr) 190px;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #ccd6d2;cursor:pointer}input{accent-color:#166765;width:18px;height:18px}b{overflow-wrap:anywhere}svg{width:100%;height:20px}span{text-align:right;font-size:14px}label:has(input:not(:checked)) svg{opacity:.24}section{background:#e5f1ed;padding:20px;margin:20px 0;border-radius:12px}@media(max-width:650px){label{grid-template-columns:22px minmax(0,1fr)}svg,span{grid-column:2;text-align:left}}
+button{cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #923912;outline-offset:4px}</style>
+<header>SPANLEDGER / CI TIMELINE</header><main><h1>Where did the time go?</h1>
+<p>Original run · @busy ms busy · @idle ms idle · @peak simultaneous steps</p>
+<section><output aria-live="polite"></output>Uncheck steps to remove their intervals. Remaining times stay fixed. This estimates coverage, not a faster build.</section>
+<button type="button">Reset selection</button><section aria-label="Timeline">@items</section></main>
+<script>
+'use strict';
+const rows=Array.from(document.querySelectorAll('label'));
+function refresh(){
+ let end=0,ms=0;
+ for(const row of rows.filter(r=>r.querySelector("input").checked).sort((x,y)=>x.dataset.a-y.dataset.a)){
+  const a=Number(row.dataset.a), b=Number(row.dataset.b);
+  ms+=Math.max(0,b-Math.max(a,end));end=Math.max(b,end);
+ }
+ document.querySelector('output').textContent=ms+' ms covered';
+}
+document.querySelector('button').onclick=()=>{rows.forEach(r=>r.querySelector("input").checked=true);refresh()};
+document.addEventListener('change',refresh);refresh();
+</script></html>

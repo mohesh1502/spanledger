@@ -1,0 +1,7 @@
+[
+ {"stage":"Dependencies","start":0,"end":1900},
+ {"stage":"Compile","start":1500,"end":6300},
+ {"stage":"Unit tests","start":3600,"end":6900},
+ {"stage":"Browser checks","start":4200,"end":9300},
+ {"stage":"Package","start":9900,"end":11000}
+]

@@ -1,5 +1,13 @@
 # Spanledger
 
+Measure busy time, idle gaps and peak concurrency from build intervals.
+
+![CI](https://img.shields.io/github/actions/workflow/status/mohesh1502/spanledger/verify.yml?branch=main) ![License](https://img.shields.io/github/license/mohesh1502/spanledger) ![Release](https://img.shields.io/github/v/release/mohesh1502/spanledger)
+
+![Spanledger offline report using synthetic data](preview.png)
+
+## Quickstart
+
 Which CI steps overlap? Feed Spanledger a JSON array of build intervals. Get exact active time, idle gaps, peak concurrency and each step’s time running alone. Open the self-contained report offline and uncheck steps to compare coverage.
 
     python3 spanledger.py example.json --html demo.html --max-busy 10400
